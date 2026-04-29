@@ -1058,3 +1058,98 @@ player1
 2. 配置 remote 为 `origin = git@github.com:paxzhu/Hackathon.git`。
 3. 切换或创建本地 `player1` 分支。
 4. 推送到远端 `player1` 分支。
+
+## 已完成
+
+代码已推送到：
+
+```text
+git@github.com:paxzhu/Hackathon.git
+```
+
+分支：
+
+```text
+player1
+```
+
+当前最新提交：
+
+```text
+f3dcb82 Document GitHub publish target
+4637eb7 Initial Converge hackathon MVP
+```
+
+---
+
+# 21. 2026-04-29 20:45 执行同步：继续打磨 Demo 说服力
+
+## 当前状态
+
+第一版已经具备完整闭环：
+
+* 多人 Intent Feed。
+* 一键 synthesis。
+* Landing page artifact preview。
+* Brief JSON。
+* Coverage。
+* Conflict handling。
+* Version history。
+
+## 下一步目标
+
+继续增强现场演示效果，而不是扩展无关功能。评委最需要快速看到：
+
+* 这不是普通 AI 生成器。
+* 多人的输入如何被合成。
+* 第二轮迭代如何推动同一个 living version 前进。
+* 产物如何被带走或检查。
+
+## 本轮打磨清单
+
+1. 增加 Demo Script 面板：按 3 分钟 pitch 的顺序引导演示。
+2. 增加 Version Diff：明确显示 v2 相对 v1 吸收了哪些新意图。
+3. 增加 Export Artifact：可把当前生成的 HTML 下载，证明 artifact 是真实产物。
+4. 增加 Copy Brief：方便展示 synthesis 输出并复制。
+5. 补 README 的演示话术和文件结构。
+
+## 取舍
+
+仍然不接外部 LLM API。当前阶段继续保证现场稳定性，重点让产品机制足够清楚。真实 API 接入可以作为 pitch 中的 next step，而不是现在冒网络和密钥风险。
+
+## 已完成的打磨
+
+本轮在 `converge-demo/` 中完成以下增强：
+
+* 顶栏增加 `Copy Brief`，可复制当前 synthesis JSON。
+* 顶栏增加 `Export HTML`，可导出当前 artifact HTML。
+* 右侧增加 `Demo script`，把 3 分钟演示顺序固化到产品界面里。
+* 右侧增加 `Version diff`，展示当前版本相对上一轮吸收了哪些变化。
+* README 增加 3 分钟 pitch 和新版 demo flow。
+
+## 当前价值
+
+这轮改动让 demo 更像一个完整参赛作品：
+
+* 评委可以看到协作机制。
+* 可以看到合成解释。
+* 可以看到迭代差异。
+* 可以把产物导出检查。
+
+下一步做本地访问验证，然后提交并推送。
+
+## 访问验证
+
+本地静态服务已启动：
+
+```text
+http://127.0.0.1:8000/
+```
+
+验证结果：
+
+```text
+HTTP/1.0 200 OK
+```
+
+说明 `converge-demo/index.html` 可以通过本地 HTTP 服务访问。

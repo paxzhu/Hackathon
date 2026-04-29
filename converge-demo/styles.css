@@ -150,6 +150,10 @@ h2 {
 }
 
 .secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   min-height: 38px;
   padding: 0 14px;
   font-weight: 700;
@@ -163,7 +167,9 @@ h2 {
 }
 
 .icon-reset,
-.icon-spark {
+.icon-spark,
+.icon-copy,
+.icon-export {
   display: inline-block;
   position: relative;
 }
@@ -202,6 +208,53 @@ h2 {
 
 .icon-spark::after {
   transform: rotate(90deg);
+}
+
+.icon-copy {
+  width: 14px;
+  height: 16px;
+  border: 2px solid var(--text-soft);
+  border-radius: 3px;
+}
+
+.icon-copy::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 4px;
+  width: 12px;
+  height: 14px;
+  border: 2px solid var(--text-soft);
+  border-radius: 3px;
+  opacity: 0.55;
+}
+
+.icon-export {
+  width: 16px;
+  height: 16px;
+  border-bottom: 2px solid var(--text-soft);
+}
+
+.icon-export::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 1px;
+  width: 2px;
+  height: 12px;
+  background: var(--text-soft);
+}
+
+.icon-export::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--text-soft);
+  border-bottom: 2px solid var(--text-soft);
+  transform: rotate(45deg);
 }
 
 .workspace {
@@ -523,6 +576,7 @@ iframe {
 
 .coverage-list,
 .conflict-list,
+.diff-list,
 .version-list {
   display: grid;
   gap: 8px;
@@ -530,6 +584,7 @@ iframe {
 
 .coverage-item,
 .conflict-item,
+.diff-item,
 .version-item {
   padding: 10px;
 }
@@ -548,6 +603,43 @@ iframe {
 .conflict-item strong {
   color: var(--text);
   font-size: 12px;
+}
+
+.demo-script {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.demo-script li::marker {
+  color: var(--accent);
+  font-weight: 900;
+}
+
+.diff-item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text-soft);
+  background: #0f151d;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.diff-item::before {
+  content: "+";
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  margin-right: 7px;
+  place-items: center;
+  border-radius: 50%;
+  color: #071119;
+  background: var(--accent);
+  font-weight: 900;
 }
 
 .coverage-item code {

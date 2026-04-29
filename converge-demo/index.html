@@ -20,6 +20,14 @@
           </div>
         </div>
         <div class="topbar-actions">
+          <button class="secondary-action" id="copyBriefButton" type="button">
+            <span class="icon-copy"></span>
+            Copy Brief
+          </button>
+          <button class="secondary-action" id="exportArtifactButton" type="button">
+            <span class="icon-export"></span>
+            Export HTML
+          </button>
           <button class="icon-button" id="resetButton" type="button" title="Reset demo" aria-label="Reset demo">
             <span class="icon-reset"></span>
           </button>
@@ -106,6 +114,14 @@
 
           <section class="synthesis-card">
             <div class="section-title">
+              <span>Demo script</span>
+              <small>3 minutes</small>
+            </div>
+            <ol id="demoScriptList" class="demo-script"></ol>
+          </section>
+
+          <section class="synthesis-card">
+            <div class="section-title">
               <span>Intent coverage</span>
               <small id="coverageCount"></small>
             </div>
@@ -118,6 +134,14 @@
               <small id="conflictCount"></small>
             </div>
             <div id="conflictList" class="conflict-list"></div>
+          </section>
+
+          <section class="synthesis-card">
+            <div class="section-title">
+              <span>Version diff</span>
+              <small id="diffCount"></small>
+            </div>
+            <div id="diffList" class="diff-list"></div>
           </section>
 
           <section class="synthesis-card">

@@ -89,6 +89,8 @@ function cacheElements() {
     "intentFeed",
     "intentCount",
     "synthesizeButton",
+    "copyBriefButton",
+    "exportArtifactButton",
     "resetButton",
     "artifactTitle",
     "artifactFrame",
@@ -99,10 +101,13 @@ function cacheElements() {
     "briefOutput",
     "roundLabel",
     "sharedUnderstanding",
+    "demoScriptList",
     "coverageCount",
     "coverageList",
     "conflictCount",
     "conflictList",
+    "diffCount",
+    "diffList",
     "versionList",
   ].forEach((id) => {
     els[id] = document.getElementById(id);
@@ -131,6 +136,8 @@ function wireEvents() {
   });
 
   els.synthesizeButton.addEventListener("click", () => synthesizeNextRound());
+  els.copyBriefButton.addEventListener("click", () => copyCurrentBrief());
+  els.exportArtifactButton.addEventListener("click", () => exportCurrentArtifact());
   els.resetButton.addEventListener("click", () => resetDemo());
   els.loadRoundTwoButton.addEventListener("click", () => addRoundTwoIntents());
   els.previewTab.addEventListener("click", () => setTab("preview"));
@@ -271,7 +278,10 @@ function synthesize({ goal, intents, roundNumber, previousRound }) {
   const sections = buildSections(signals);
   const sharedUnderstanding = buildSharedUnderstanding(signals, intents.length);
   const artifact = generateArtifactHtml({ goal, signals, sections, roundNumber, coverage, conflicts });
-  const brief = buildBrief({ goal, signals, sections, coverage, conflicts, roundNumber, previousRound });
+  const changes = previousRound
+    ? describeChanges(previousRound.signals, signals)
+    : ["Created the first shared artifact from the initial team intents."];
+  const brief = buildBrief({ goal, signals, sections, coverage, conflicts, roundNumber, changes });
 
   return {
     id: `version-${roundNumber}`,
@@ -283,6 +293,7 @@ function synthesize({ goal, intents, roundNumber, previousRound }) {
     sections,
     coverage,
     conflicts,
+    changes,
     artifact,
     brief,
   };
@@ -782,11 +793,7 @@ function generateArtifactHtml({ goal, signals, sections, roundNumber, coverage, 
 </html>`;
 }
 
-function buildBrief({ goal, signals, sections, coverage, conflicts, roundNumber, previousRound }) {
-  const changed = previousRound
-    ? describeChanges(previousRound.signals, signals)
-    : ["Created first shared artifact from initial team intents."];
-
+function buildBrief({ goal, signals, sections, coverage, conflicts, roundNumber, changes }) {
   return JSON.stringify(
     {
       round: roundNumber,
@@ -801,9 +808,9 @@ function buildBrief({ goal, signals, sections, coverage, conflicts, roundNumber,
         intent_id: item.intentId,
         author: getMember(item.author).name,
         status: item.statusLabel,
-        how: item.how,
+          how: item.how,
       })),
-      changed_from_previous_round: changed,
+      changed_from_previous_round: changes,
     },
     null,
     2,
@@ -826,9 +833,24 @@ function renderSynthesis(synthesis) {
   els.briefOutput.textContent = synthesis.brief;
   els.roundLabel.textContent = `Round ${synthesis.roundNumber}`;
   els.sharedUnderstanding.textContent = synthesis.sharedUnderstanding;
+  renderDemoScript(synthesis);
   renderCoverage(synthesis.coverage);
   renderConflicts(synthesis.conflicts);
+  renderDiff(synthesis.changes);
   renderVersions();
+}
+
+function renderDemoScript(synthesis) {
+  const steps = [
+    "Start with the pain: individual AI generation creates parallel drafts.",
+    `Show ${synthesis.coverage.length} teammate intents entering one shared goal.`,
+    "Click Synthesize and point to coverage, conflicts, and the generated artifact.",
+    synthesis.roundNumber === 1
+      ? "Load round 2, then synthesize again to prove the version is alive."
+      : "Use Version Diff to show how round 2 changed the same artifact.",
+  ];
+
+  els.demoScriptList.innerHTML = steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("");
 }
 
 function renderCoverage(coverage) {
@@ -866,6 +888,11 @@ function renderConflicts(conflicts) {
     .join("");
 }
 
+function renderDiff(changes) {
+  els.diffCount.textContent = `${changes.length}`;
+  els.diffList.innerHTML = changes.map((change) => `<div class="diff-item">${escapeHtml(change)}</div>`).join("");
+}
+
 function renderVersions() {
   els.versionList.innerHTML = state.rounds
     .map((round, index) => {
@@ -890,6 +917,50 @@ function setTab(tab) {
   els.briefTab.classList.toggle("active", !previewActive);
   els.previewPane.classList.toggle("hidden", !previewActive);
   els.briefPane.classList.toggle("hidden", previewActive);
+}
+
+async function copyCurrentBrief() {
+  const currentRound = state.rounds[state.rounds.length - 1];
+  if (!currentRound) return;
+
+  try {
+    await navigator.clipboard.writeText(currentRound.brief);
+    flashButton(els.copyBriefButton, "Copied");
+  } catch {
+    setTab("brief");
+    const range = document.createRange();
+    range.selectNodeContents(els.briefOutput);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    flashButton(els.copyBriefButton, "Selected");
+  }
+}
+
+function exportCurrentArtifact() {
+  const currentRound = state.rounds[state.rounds.length - 1];
+  if (!currentRound) return;
+
+  const blob = new Blob([currentRound.artifact], { type: "text/html" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `converge-v${currentRound.roundNumber}.html`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  flashButton(els.exportArtifactButton, "Exported");
+}
+
+function flashButton(button, label) {
+  if (!button.dataset.originalHtml) {
+    button.dataset.originalHtml = button.innerHTML;
+  }
+  button.textContent = label;
+  window.setTimeout(() => {
+    button.innerHTML = button.dataset.originalHtml;
+  }, 1200);
 }
 
 function getMember(id) {
