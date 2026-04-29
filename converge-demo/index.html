@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Converge - Intent Synthesis Workspace</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </div>
+          <div>
+            <p class="eyebrow">Converge</p>
+            <h1>Intent Synthesis Workspace</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="resetButton" type="button" title="Reset demo" aria-label="Reset demo">
+            <span class="icon-reset"></span>
+          </button>
+          <button class="primary-action" id="synthesizeButton" type="button">
+            <span class="icon-spark"></span>
+            Synthesize
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="left-panel panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Shared Goal</p>
+              <h2>One living artifact</h2>
+            </div>
+          </div>
+
+          <label class="field-label" for="goalInput">Goal</label>
+          <textarea id="goalInput" class="goal-input" rows="4"></textarea>
+
+          <div class="member-strip" id="memberStrip" aria-label="Members"></div>
+
+          <div class="intent-composer">
+            <div class="composer-row">
+              <select id="authorSelect" class="author-select" aria-label="Intent author"></select>
+              <button id="addIntentButton" class="secondary-action" type="button">Add Intent</button>
+            </div>
+            <textarea id="intentInput" class="intent-input" rows="3" placeholder="Express an intention, not an edit..."></textarea>
+          </div>
+
+          <div class="quick-intents">
+            <div class="section-title">
+              <span>Quick intents</span>
+              <button id="loadRoundTwoButton" type="button">Load round 2</button>
+            </div>
+            <div id="quickIntentList" class="quick-list"></div>
+          </div>
+
+          <div class="intent-feed-wrap">
+            <div class="section-title">
+              <span>Intent Feed</span>
+              <small id="intentCount"></small>
+            </div>
+            <div id="intentFeed" class="intent-feed"></div>
+          </div>
+        </section>
+
+        <section class="preview-panel panel">
+          <div class="preview-toolbar">
+            <div>
+              <p class="eyebrow">Artifact Preview</p>
+              <h2 id="artifactTitle">Landing Page v0</h2>
+            </div>
+            <div class="preview-tabs" role="tablist" aria-label="Preview mode">
+              <button class="tab-button active" id="previewTab" type="button">Preview</button>
+              <button class="tab-button" id="briefTab" type="button">Brief</button>
+            </div>
+          </div>
+          <div class="preview-frame-wrap" id="previewPane">
+            <iframe id="artifactFrame" title="Generated artifact preview"></iframe>
+          </div>
+          <div class="brief-pane hidden" id="briefPane">
+            <pre id="briefOutput"></pre>
+          </div>
+        </section>
+
+        <aside class="right-panel panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Synthesis Layer</p>
+              <h2>Why this version exists</h2>
+            </div>
+          </div>
+
+          <section class="synthesis-card">
+            <div class="section-title">
+              <span>Shared understanding</span>
+              <small id="roundLabel">Round 0</small>
+            </div>
+            <p id="sharedUnderstanding" class="summary-copy"></p>
+          </section>
+
+          <section class="synthesis-card">
+            <div class="section-title">
+              <span>Intent coverage</span>
+              <small id="coverageCount"></small>
+            </div>
+            <div id="coverageList" class="coverage-list"></div>
+          </section>
+
+          <section class="synthesis-card">
+            <div class="section-title">
+              <span>Conflict handling</span>
+              <small id="conflictCount"></small>
+            </div>
+            <div id="conflictList" class="conflict-list"></div>
+          </section>
+
+          <section class="synthesis-card">
+            <div class="section-title">
+              <span>Versions</span>
+              <small>Living history</small>
+            </div>
+            <div id="versionList" class="version-list"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
